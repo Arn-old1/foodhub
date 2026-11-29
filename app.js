@@ -386,3 +386,30 @@ browser.addEventListener("click", (event) => {
   ord_cart.classList.remove("open");
   cart_over.classList.remove("show");
 });
+
+const clear = document.querySelector(".cart__clear");
+clear.addEventListener("click", (event) => {
+  cart.length = 0;
+  renderCart();
+});
+
+const radio = document.querySelectorAll('input[name="orderType"]');
+const address = document.querySelector("#deliveryAddress");
+const customerPlace = document.querySelector("#customerAddress");
+
+radio.forEach((button) => {
+  button.addEventListener("change", () => {
+    if (button.value === "delivery") {
+      address.classList.remove("hidden");
+      customerPlace.required = true;
+    } else if (button.value === "pickup") {
+      address.classList.add("hidden");
+      customerPlace.required = false;
+    }
+  });
+});
+
+// const checkout = document.querySelector("#checkoutForm");
+// checkout.addEventListener("submit", (event) => {
+//   event.preventDefault();
+// });

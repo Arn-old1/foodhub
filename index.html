@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>FoodHub</title>
+    <title>Papaz</title>
     <link rel="stylesheet" href="app.css" />
     <link
       href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap"
@@ -69,7 +69,7 @@
         <div class="cart__empty" id="cartEmpty">
           <ion-icon name="cart-outline"></ion-icon>
           <p>Your cart is empty</p>
-          <button class="cart__browse allbtn">Place Order</button>
+          <button class="cart__browse">Place Order</button>
         </div>
 
         <ul id="cartItems"></ul>
@@ -86,6 +86,69 @@
           </div>
         </div>
       </aside>
+      <section class="checkout hidden" id="checkout">
+        <div class="checkout__header">
+          <h2>Checkout</h2>
+          <button class="checkout__close" id="checkoutClose">✕</button>
+        </div>
+
+        <form id="checkoutForm">
+          <label for="customerName">Full Name</label>
+          <input
+            type="text"
+            id="customerName"
+            placeholder="Enter your full name"
+            required
+          />
+
+          <label for="customerPhone">Phone Number</label>
+          <input
+            type="tel"
+            id="customerPhone"
+            placeholder="Enter your phone number"
+            required
+          />
+
+          <h3>How would you like to receive your order?</h3>
+
+          <label>
+            <input
+              type="radio"
+              name="orderType"
+              class="delivery"
+              value="delivery"
+              required
+            />
+            Delivery
+          </label>
+
+          <label>
+            <input
+              type="radio"
+              name="orderType"
+              class="pickup"
+              value="pickup"
+            />
+            Pickup
+          </label>
+
+          <div id="deliveryAddress" class="hidden">
+            <label for="customerAddress">Delivery Address</label>
+            <textarea
+              id="customerAddress"
+              placeholder="Enter your delivery address"
+            ></textarea>
+          </div>
+
+          <label for="orderNotes">Order Notes (Optional)</label>
+          <textarea
+            id="orderNotes"
+            placeholder="Any special instructions?"
+          ></textarea>
+
+          <button type="submit" class="confirm-order">Confirm Order</button>
+        </form>
+      </section>
     </div>
     <script src="app.js"></script>
   </body>
