@@ -396,6 +396,9 @@ clear.addEventListener("click", (event) => {
 const radio = document.querySelectorAll('input[name="orderType"]');
 const address = document.querySelector("#deliveryAddress");
 const customerPlace = document.querySelector("#customerAddress");
+const customerName = document.querySelector("#customerName");
+const customerPhone = document.querySelector("#customerPhone");
+const orderNotes = document.querySelector("#orderNotes");
 
 radio.forEach((button) => {
   button.addEventListener("change", () => {
@@ -409,7 +412,11 @@ radio.forEach((button) => {
   });
 });
 
-// const checkout = document.querySelector("#checkoutForm");
-// checkout.addEventListener("submit", (event) => {
-//   event.preventDefault();
-// });
+const checkout = document.querySelector("#checkoutForm");
+checkout.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const place = customerPlace.value;
+  const name = customerName.value;
+  const phone = customerPhone.value;
+  const note = orderNotes.value;
+});
