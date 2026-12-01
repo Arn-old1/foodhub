@@ -1,7 +1,24 @@
 let cart = [];
+const ord_ders = [];
 const ord_cart = document.querySelector(".cart");
 const cartEmpty = document.querySelector("#cartEmpty");
 const cartSummary = document.querySelector("#cartSummary");
+const checkoutBtn = document.querySelector(".cart__checkout");
+const checkoutSection = document.querySelector("#checkout");
+const closeCheck_btn = document.querySelector(".checkout__close");
+const checkout = document.querySelector("#checkoutForm");
+const buttons = document.querySelectorAll(".btn");
+const order = document.querySelector("#orderCount");
+const order_button = document.querySelectorAll(".ord_btn");
+let menu = document.querySelector(".menu__cards");
+const cartList = document.querySelector("#cartItems");
+const cartTotal = document.querySelector("#cartTotal");
+const inputtext = document.querySelector("#searchInput");
+const orders = document.querySelector(".order_btn");
+const close_btn = document.querySelector(".cart__close");
+const cart_over = document.querySelector(".cart-overlay");
+const browser = document.querySelector(".cart__browse");
+const allbtn = document.querySelector(".allbtn");
 
 const products = [
   {
@@ -194,11 +211,6 @@ const products = [
   },
 ];
 
-const buttons = document.querySelectorAll(".btn");
-const order = document.querySelector("#orderCount");
-const order_button = document.querySelectorAll(".ord_btn");
-let menu = document.querySelector(".menu__cards");
-
 function displayProducts(productList) {
   menu.innerHTML = productList
     .map(
@@ -238,8 +250,6 @@ buttons.forEach((button) => {
     displayProducts(filteredProducts);
   });
 });
-
-const inputtext = document.querySelector("#searchInput");
 
 inputtext.addEventListener("input", (event) => {
   const text = event.target.value.toLowerCase().trim();
@@ -301,9 +311,6 @@ function removeFromCart(id) {
   renderCart();
 }
 
-const cartList = document.querySelector("#cartItems");
-const cartTotal = document.querySelector("#cartTotal");
-
 function renderCart() {
   cartList.innerHTML = "";
 
@@ -348,7 +355,6 @@ renderCart();
 cartList.addEventListener("click", (event) => {
   event.preventDefault();
   const button = event.target.closest(".decrease-btn, .increase-btn");
-  if (!button) return;
 
   const click = +button.dataset.id;
 
@@ -364,11 +370,6 @@ cartList.addEventListener("click", (event) => {
   }
   renderCart();
 });
-const orders = document.querySelector(".order_btn");
-const close_btn = document.querySelector(".cart__close");
-const cart_over = document.querySelector(".cart-overlay");
-const browser = document.querySelector(".cart__browse");
-const allbtn = document.querySelector(".allbtn");
 
 orders.addEventListener("click", (event) => {
   event.preventDefault();
@@ -393,15 +394,17 @@ clear.addEventListener("click", (event) => {
   renderCart();
 });
 
-const radio = document.querySelectorAll('input[name="orderType"]');
 const address = document.querySelector("#deliveryAddress");
 const customerPlace = document.querySelector("#customerAddress");
 const customerName = document.querySelector("#customerName");
 const customerPhone = document.querySelector("#customerPhone");
 const orderNotes = document.querySelector("#orderNotes");
 
+const radio = document.querySelectorAll('input[name="orderType"]:checked');
+
 radio.forEach((button) => {
-  button.addEventListener("change", () => {
+  button.addEventListener("change", (event) => {
+    event.preventDefault();
     if (button.value === "delivery") {
       address.classList.remove("hidden");
       customerPlace.required = true;
@@ -412,11 +415,51 @@ radio.forEach((button) => {
   });
 });
 
-const checkout = document.querySelector("#checkoutForm");
 checkout.addEventListener("submit", (event) => {
   event.preventDefault();
   const place = customerPlace.value;
   const name = customerName.value;
   const phone = customerPhone.value;
   const note = orderNotes.value;
+  const orderType = document.querySelector(
+    'input[name="orderType"]:checked'
+  ).value;
+  const subtotal = cart.reduce((sum, item) => {
+    return sum + item.price * item.quantity;
+  }, 0);
+  const copy = [...cart];
+
+  const customerDetails = {
+    name: name,
+    phone: phone,
+    note: note,
+    address: place,
+    orderType,
+  };
+  const order = {
+    customer: customerDetails,
+    items: copy,
+    total: subtotal,
+  };
+  ord_ders.push(order);
+  alert(
+    "Your order  has been placed successfully! Thank you for choosing Papaz Spot"
+  );
+  cart.length = 0;
+  renderCart();
+  checkout.reset();
+  address.classList.add("hidden");
+  customerPlace.required = false;
+});
+
+checkoutBtn.addEventListener("click", (event) => {
+  event.preventDefault();
+  ord_cart.classList.remove("open");
+  cart_over.classList.add("show");
+  checkoutSection.classList.remove("hidden");
+});
+closeCheck_btn.addEventListener("click", (event) => {
+  event.preventDefault();
+  checkoutSection.classList.add("hidden");
+  cart_over.classList.remove("show");
 });

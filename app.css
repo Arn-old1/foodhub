@@ -263,7 +263,10 @@ body.no-scroll {
   width: min(440px, 100%);
   height: 100%;
   margin: 0;
-  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
   visibility: hidden;
   overflow-y: auto;
   background: #fff;
@@ -306,20 +309,8 @@ body.no-scroll {
   transform: rotate(90deg);
 }
 
-.hidden {
-  display: none;
-}
 .cart__empty.show {
   opacity: 1;
-}
-
-.cart {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 24px;
-  background: #fff;
-  overflow-y: auto;
 }
 
 .cart__header {
@@ -608,6 +599,178 @@ body.no-scroll {
 }
 .order_btn:hover #orderCount {
   animation: pulse 0.6s ease;
+}
+
+#checkout {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92%, 520px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 30px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+  z-index: 1100;
+}
+.hidden {
+  display: none !important;
+}
+
+.checkout__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #eee;
+}
+
+.checkout__header h2 {
+  font-size: 25px;
+  font-weight: 700;
+  color: #222;
+}
+
+.checkout__close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #f5f5f5;
+  color: #333;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.checkout__close:hover {
+  background: #ffe9df;
+  color: #e6672e;
+}
+
+#checkoutForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#checkoutForm > label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  margin-top: 8px;
+}
+
+#checkoutForm input[type="text"],
+#checkoutForm input[type="tel"],
+#checkoutForm textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #ddd;
+  border-radius: 9px;
+  outline: none;
+  background: #fafafa;
+  color: #333;
+  font-family: inherit;
+  font-size: 14px;
+  transition: 0.3s;
+}
+
+#checkoutForm input:focus,
+#checkoutForm textarea:focus {
+  border-color: #e6672e;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(230, 103, 46, 0.1);
+}
+
+#checkoutForm textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+#checkoutForm h3 {
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  color: #222;
+}
+
+#checkoutForm label:has(input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid #eee;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #444;
+  transition: 0.3s;
+}
+
+#checkoutForm input[type="radio"] {
+  accent-color: #e6672e;
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+#checkoutForm label:has(input[type="radio"]):hover {
+  border-color: #e6672e;
+  background: #fff8f4;
+}
+
+#deliveryAddress {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+#deliveryAddress.hidden {
+  display: none;
+}
+
+.confirm-order {
+  width: 100%;
+  margin-top: 15px;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #e6672e;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.confirm-order:hover {
+  background: #cf5420;
+  transform: translateY(-2px);
+}
+
+.confirm-order:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .checkout {
+    width: 94%;
+    padding: 22px 18px;
+    max-height: 88vh;
+  }
+
+  .checkout__header h2 {
+    font-size: 21px;
+  }
+
+  #checkoutForm h3 {
+    font-size: 15px;
+  }
 }
 
 @keyframes fadeUp {
